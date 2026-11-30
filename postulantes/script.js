@@ -345,7 +345,7 @@ applicationForm.noValidate = true;
 
 const positionsByModality = {
   Remoto: ['Vendedora freelance', 'Diseñadora gráfica', 'Creadora de contenido'],
-  Presencial: ['Volantera', 'Anfitriona', 'Promotora']
+  Presencial: ['Volantera', 'Promotora', 'Anfitriona']
 };
 const modalityInputs = [...document.querySelectorAll('[name="modalidad"]')];
 const positionField = document.getElementById('position-field');
