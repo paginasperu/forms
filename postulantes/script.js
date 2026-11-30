@@ -5,9 +5,10 @@ const fileRules = {
     message: 'El CV debe ser PDF o DOCX y pesar hasta 2 MB.'
   },
   foto: {
-    maxBytes: 2 * 1024 * 1024,
+    maxBytes: 5 * 1024 * 1024,
+    maxUploadBytes: 2 * 1024 * 1024,
     extensions: ['jpg', 'jpeg', 'jfif', 'png'],
-    message: 'La foto debe ser JPG, JPEG, JFIF o PNG y pesar hasta 2 MB.'
+    message: 'La foto debe ser JPG, JPEG, JFIF o PNG y pesar hasta 5 MB.'
   }
 };
 
@@ -50,7 +51,7 @@ async function decodePhoto(file, bytes, extension) {
     const originalCompatible = jpeg
       ? bytes[bytes.length - 2] === 255 && bytes[bytes.length - 1] === 217
       : pngEnd.every((value, i) => bytes[bytes.length - pngEnd.length + i] === value);
-    if (originalCompatible) return file;
+    if (originalCompatible && file.size <= fileRules.foto.maxUploadBytes) return file;
 
     const canvas = document.createElement('canvas');
     const longestSide = Math.max(photo.naturalWidth, photo.naturalHeight);
@@ -64,7 +65,7 @@ async function decodePhoto(file, bytes, extension) {
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.drawImage(photo, 0, 0, canvas.width, canvas.height);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
-      if (blob?.type === 'image/jpeg' && blob.size > 0 && blob.size <= fileRules.foto.maxBytes) {
+      if (blob?.type === 'image/jpeg' && blob.size > 0 && blob.size <= fileRules.foto.maxUploadBytes) {
         return new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' });
       }
     }
