@@ -207,7 +207,7 @@ function resultPage(){const points=score(state),passed=points>=PASS;const date=n
   document.getElementById('result-name').textContent=state.name;
   document.getElementById('result-date').textContent=date+' (hora de Lima)';
   const message='Evaluación de capacitación — ACTIVA TU NEGOCIO\nNombre: '+state.name+'\nPuntaje: '+points+'/10\nResultado: '+(passed?'APROBADA':'NO APROBADA')+'\nFecha: '+date+' (hora de Lima)';
-  document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent(message);
+  document.getElementById('share').href='https://wa.me/51950141414?text='+encodeURIComponent(message);
   document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message);document.getElementById('notice').textContent='Resultado copiado.';}catch(e){document.getElementById('notice').textContent='No se pudo copiar. Usa WhatsApp o envía una captura.';}});
 }
 function unavailable(){app.innerHTML='<div class="card"><h2>No podemos guardar tu evaluación</h2><p>Permite el almacenamiento del sitio y vuelve a cargar la página. Si ya rendiste la evaluación, comunícate con OFICIAL.</p><button id="reload">Recargar</button></div>';document.getElementById('reload').onclick=()=>location.reload();}
