@@ -3,8 +3,8 @@
 Before analyzing or changing this repository, read the project documentation in the private [`paginasperu/docs` repository](https://github.com/paginasperu/docs):
 
 1. [Global README](https://github.com/paginasperu/docs/blob/main/README.md)
-2. [Forms README](https://github.com/paginasperu/docs/blob/main/forms/README.md)
-3. [Forms changelog](https://github.com/paginasperu/docs/blob/main/forms/changelog.md)
+2. [Forms README](https://github.com/paginasperu/docs/blob/main/agencia/forms/README.md)
+3. [Forms changelog](https://github.com/paginasperu/docs/blob/main/agencia/forms/changelog.md)
 
 The docs repository explains the project context and current decisions. Verify those against the code before acting; do not rely only on prior chat history.
 
